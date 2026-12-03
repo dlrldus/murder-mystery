@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>잠긴 파우치</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #17191e;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            padding: 30px;
+            background: #24262d;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .password-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .password-inputs input {
+            width: 100%;
+            max-width: 55px;
+            min-width: 0;
+            height: 65px;
+            border: 1px solid #666;
+            border-radius: 8px;
+            background: #17191e;
+            color: white;
+            font-size: 30px;
+            text-align: center;
+            outline: none;
+        }
+
+        .password-inputs input:focus {
+            border: 2px solid #cbbba1;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #cbbba1;
+            color: #17191e;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #error {
+            color: #ff7777;
+            font-size: 14px;
+        }
+
+        #result {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <p class="subtitle">
+            그날, 우리가 빌었던 소원
+        </p>
+
+        <div id="passwordBox">
+
+            <h2>잠긴 파우치</h2>
+
+            <p>패스워드 4글자를 입력하세요.</p>
+
+            <form id="passwordForm">
+
+                <div class="password-inputs">
+                    <input type="text"
+                           inputmode="numeric"
+                           maxlength="1"
+                           autocomplete="off"
+                           aria-label="첫 번째 숫자"
+                           required>
+
+                    <input type="text"
+                           inputmode="numeric"
+                           maxlength="1"
+                           autocomplete="off"
+                           aria-label="두 번째 숫자"
+                           required>
+
+                    <input type="text"
+                           inputmode="numeric"
+                           maxlength="1"
+                           autocomplete="off"
+                           aria-label="세 번째 숫자"
+                           required>
+
+                    <input type="text"
+                           inputmode="numeric"
+                           maxlength="1"
+                           autocomplete="off"
+                           aria-label="네 번째 숫자"
+                           required>
+                </div>
+
+                <button type="submit">확인</button>
+
+            </form>
+
+            <p id="error"></p>
+        </div>
+
+        <div id="result">
+            <h2>잠금이 해제되었습니다.</h2>
+            <p>특수카드A를 획득하십시오.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll(
+            ".password-inputs input"
+        );
+
+        inputs.forEach((input, index) => {
+
+            input.addEventListener("input", function() {
+
+                // 숫자만 입력 허용
+                this.value = this.value.replace(/[^0-9]/g, "");
+
+                document.getElementById("error")
+                    .textContent = "";
+
+                // 다음 입력칸으로 자동 이동
+                if (this.value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+
+            input.addEventListener("keydown", function(event) {
+
+                // Backspace 입력 시 이전 칸으로 이동
+                if (event.key === "Backspace"
+                    && !this.value
+                    && index > 0) {
+
+                    inputs[index - 1].focus();
+                }
+            });
+        });
+
+        document.getElementById("passwordForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const password = Array.from(inputs)
+                    .map(input => input.value)
+                    .join("");
+
+                if (password === "0516") {
+
+                    document.getElementById("passwordBox")
+                        .style.display = "none";
+
+                    document.getElementById("result")
+                        .style.display = "block";
+
+                } else {
+
+                    document.getElementById("error")
+                        .textContent =
+                            "패스워드가 일치하지 않습니다.";
+
+                    inputs.forEach(input => {
+                        input.value = "";
+                    });
+
+                    inputs[0].focus();
+                }
+            });
+    </script>
+</body>
+</html>
