@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17191e">
+    <title>잊혀진 기억 | 그날, 우리가 빌었던 소원</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: #17191e;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        .memory-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: min(100%, 352px);
+        }
+
+        .memory-button {
+            width: 100%;
+            min-height: 64px;
+            padding: 16px 24px;
+            border: 1px solid #dbcbb1;
+            border-radius: 8px;
+            background: #cbbba1;
+            color: #17191e;
+            font: inherit;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.5;
+            text-align: center;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .memory-button:hover {
+            background: #ddceb7;
+        }
+
+        .memory-button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        .memory-button:active {
+            background: #b9a88c;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="memory-menu" aria-label="잊혀진 기억 선택">
+        <button class="memory-button" type="button" data-memory="1">잊혀진 기억1</button>
+        <button class="memory-button" type="button" data-memory="2">잊혀진 기억2</button>
+        <button class="memory-button" type="button" data-memory="3">잊혀진 기억3</button>
+    </main>
+
+    <script>
+        document.querySelector('[data-memory="1"]')
+            .addEventListener("click", function() {
+                window.location.href = "memory-1.html";
+            });
+    </script>
+</body>
+</html>
