@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#17191e">
+    <link rel="prefetch" href="assets/memory-2.png" as="image">
     <title>잊혀진 기억 | 그날, 우리가 빌었던 소원</title>
 
     <style>
@@ -77,6 +78,11 @@
         document.querySelector('[data-memory="1"]')
             .addEventListener("click", function() {
                 window.location.href = "memory-1.html";
+            });
+
+        document.querySelector('[data-memory="2"]')
+            .addEventListener("click", function() {
+                window.location.href = "memory-2.html";
             });
     </script>
 </body>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>잊혀진 기억2 | 그날, 우리가 빌었던 소원</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+            background: black;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100svh;
+            background: black;
+            color: white;
+            font-family: sans-serif;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .nightmare-scene {
+            position: fixed;
+            inset: 0;
+        }
+
+        .nightmare-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 30%;
+        }
+
+        .back-link {
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: min(calc(100% - 32px), 352px);
+            min-height: 48px;
+            padding: 12px 20px;
+            border: 1px solid #cbbba1;
+            border-radius: 8px;
+            background: rgba(23, 25, 30, 0.88);
+            color: #f2e7d5;
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.5;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .back-link:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+
+        .load-error {
+            padding: 24px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <main id="nightmareScene" class="nightmare-scene" aria-label="잊혀진 기억2" hidden>
+        <img id="nightmareImage"
+             class="nightmare-image"
+             src="assets/memory-2.png"
+             width="1024"
+             height="1536"
+             alt="조현서의 악몽. 창백한 얼굴과 검은 눈의 윤소연이 눈가와 입가에 피를 흘리며 뒤틀린 검은 안개 속에서 손을 뻗고 있다."
+             decoding="async"
+             fetchpriority="high">
+        <a class="back-link" href="./">기억 선택으로 돌아가기</a>
+    </main>
+
+    <div id="loadError" class="load-error" role="alert" hidden>
+        <p>기억을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
+        <a class="back-link" href="./">기억 선택으로 돌아가기</a>
+    </div>
+
+    <script>
+        const scene = document.getElementById("nightmareScene");
+        const image = document.getElementById("nightmareImage");
+        const loadError = document.getElementById("loadError");
+        let revealTimer;
+        let playbackId = 0;
+
+        async function playNightmare() {
+            const currentPlayback = ++playbackId;
+            window.clearTimeout(revealTimer);
+            scene.hidden = true;
+            loadError.hidden = true;
+
+            const blackout = new Promise(function(resolve) {
+                revealTimer = window.setTimeout(resolve, 2000);
+            });
+
+            try {
+                await Promise.all([blackout, image.decode()]);
+                if (currentPlayback === playbackId) {
+                    scene.hidden = false;
+                }
+            } catch {
+                await blackout;
+                if (currentPlayback === playbackId) {
+                    loadError.hidden = false;
+                }
+            }
+        }
+
+        window.addEventListener("pagehide", function() {
+            playbackId += 1;
+            window.clearTimeout(revealTimer);
+            scene.hidden = true;
+            loadError.hidden = true;
+        });
+
+        window.addEventListener("pageshow", function(event) {
+            if (event.persisted) {
+                playNightmare();
+            }
+        });
+
+        playNightmare();
+    </script>
+</body>
+</html>
